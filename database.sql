@@ -1,8 +1,4 @@
-CREATE DATABASE IF NOT EXISTS examly CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE examly;
-SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS answers, exam_attempts, questions, exams, subjects, users;
-SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE users (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -209,9 +205,6 @@ INSERT INTO answers (attempt_id,question_id,selected_option,is_correct) VALUES
 (12,15,'D',0),
 (12,16,'C',1);
 
--- ---------- add_quizzes.sql ----------
--- Examly: 40 extra quizzes (5 questions each). Import via phpMyAdmin → select the `examly` database → Import.
--- Safe to re-run: it removes these 40 titles first, then re-adds them. Quizzes are assigned to the demo teachers and published.
 USE examly;
 DELETE FROM exams WHERE title IN ('Fractions & Percentages','Geometry Essentials','Number Theory Starter','Statistics Basics','Algebra: Equations Level 2','HTML5 Fundamentals','CSS3 Basics','JavaScript Basics','SQL Queries','Networking Basics','Computer Hardware & Software','Vocabulary: Synonyms','Antonyms Challenge','Punctuation & Spelling','Parts of Speech','Energy & Work','Electricity Basics','Waves & Sound','Motion & Speed','Periodic Table Basics','Acids, Bases & pH','States of Matter','Chemical Formulas & Reactions','Cells & Microscopy','Human Body Systems','Genetics & Evolution Intro','Ecology & Plants','Ancient Civilizations','World Wars','Renaissance & Exploration','Balkan Basics: History & Capitals','World Capitals','Continents & Oceans','Rivers, Mountains & Deserts','Europe Geography','Science Trivia','Technology & Inventions','Sports & Olympics','Art, Music & Literature','Health & Everyday Life');
 INSERT IGNORE INTO subjects (name, description) VALUES ('Chemistry','Matter, reactions and the periodic table'), ('Biology','Living things, cells and the human body'), ('History','Ancient to modern history'), ('Geography','Countries, capitals and landscapes'), ('General Knowledge','Mixed trivia and everyday facts');
