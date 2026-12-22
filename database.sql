@@ -1,4 +1,4 @@
-USE examly;
+
 
 CREATE TABLE users (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,
